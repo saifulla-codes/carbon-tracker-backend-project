@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Carbon Tracker</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h1 class="logo">🌱 CarbonTracker</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="suggestions.html">Suggestions</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+    <a href="profile.html">Login</a>
+</header>
+
+<section class="dashboard">
+    <h2>Your Carbon Overview</h2>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Emissions</h3>
+            <p id="total">0 kg CO₂</p>
+        </div>
+
+        <div class="card">
+            <h3>Weekly Usage</h3>
+            <p id="weekly">0 kg CO₂</p>
+        </div>
+
+        <div class="card">
+            <h3>Eco Score</h3>
+            <p id="score">0%</p>
+        </div>
+
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-box">
+        <h3>Carbon Level</h3>
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+</section>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

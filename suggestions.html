@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggestions - Carbon Tracker</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <h1 class="logo">🌱 CarbonTracker</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="suggestions.html">Suggestions</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+        <a href="profile.html">Login</a>
+    </header>
+
+    <!-- Suggestions Section -->
+    <section class="suggestions">
+        <h2>Smart Eco Suggestions</h2>
+
+        <div class="suggestion-box">
+            <button onclick="generateSuggestions()">Get Suggestions</button>
+            <ul id="tips"></ul>
+        </div>
+    </section>
+
+    <script src="js/suggestions.js"></script>
+</body>
+</html>

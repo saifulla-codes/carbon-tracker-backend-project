@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator - Carbon Tracker</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <h1 class="logo">🌱 CarbonTracker</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="suggestions.html">Suggestions</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+        <a href="profile.html">Login</a>
+    </header>
+
+    <!-- Calculator Section -->
+    <section class="calculator">
+        <h2>Carbon Footprint Calculator</h2>
+
+        <div class="form-box">
+            <input type="number" id="electricity" placeholder="Electricity usage (kWh)">
+            <input type="number" id="travel" placeholder="Travel distance (km)">
+            <button onclick="calculateCarbon()">Calculate</button>
+
+            <h3 id="result"></h3>
+        </div>
+    </section>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>

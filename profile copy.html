@@ -1,0 +1,151 @@
+cat > /Applications/XAMPP/xamppfiles/htdocs/mybackend/profile.html << 'EOF
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - Carbon Tracker</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+
+    /* 🔥 BACKGROUND IMAGE */
+    background: url("https://images.unsplash.com/photo-1508780709619-79562169bc64") no-repeat center center/cover;
+
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* DARK OVERLAY */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: -1;
+}
+
+h1 {
+    margin-top: 40px;
+    color: white;
+}
+
+/* GLASS CARD */
+.box {
+    margin-top: 80px;
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,255,200,0.2);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 12px 25px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #00ffc3, #00c3ff);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#profileResult {
+    margin-top: 15px;
+    color: white;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Carbon Tracker 🌱</h1>
+
+<div class="box">
+    <h2 style="color:white;">User Profile</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <button onclick="saveProfile()">Login / Signup</button>
+
+    <p id="profileResult"></p>
+</div>
+
+<script>
+<script>
+function saveProfile() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    if (name === "" || email === "") {
+        document.getElementById("profileResult").innerText = "Please fill all fields!";
+        return;
+    }
+
+    // Send to backend
+    fetch("http://localhost/mybackend/save_profile.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name,
+            email: email
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById("profileResult").innerHTML = "✅ " + data.message;
+            
+            // Also save to localStorage for welcome message
+            localStorage.setItem("username", name);
+            localStorage.setItem("email", email);
+        } else {
+            document.getElementById("profileResult").innerHTML = "❌ " + data.message;
+        }
+    })
+    .catch(error => {
+        document.getElementById("profileResult").innerText = "Error connecting to backend!";
+        console.error("Error:", error);
+    });
+}
+
+window.onload = function () {
+    let savedName = localStorage.getItem("username");
+    let savedEmail = localStorage.getItem("email");
+
+    if (savedName && savedEmail) {
+        document.getElementById("name").value = savedName;
+        document.getElementById("email").value = savedEmail;
+        document.getElementById("profileResult").innerText = "Welcome back, " + savedName + " 👋";
+    }
+}
+</script>
+
+
+
+</body>
+</html>
